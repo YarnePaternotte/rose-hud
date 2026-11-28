@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rose HUD</title>
+<link rel="stylesheet" href="hud.css">
+</head>
+<body class="login-page">
+<form class="login" method="post" action="/login">
+  <div class="login-head">ROSE // HUD ACCESS</div>
+  <label for="password">PASSWORD</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" autofocus required>
+  <button type="submit">ENTER</button>
+  <p class="login-error">{{error}}</p>
+  <p class="login-note">Remembered on this device for 30 days.</p>
+</form>
+</body>
+</html>

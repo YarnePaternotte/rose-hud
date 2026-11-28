@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rose HUD</title>
+<link rel="stylesheet" href="hud.css">
+</head>
+<body>
+<header class="top">
+  <div class="status">
+    <span class="dot" id="link-dot"></span>
+    <span id="link">CONNECTING</span>
+    <span class="sep">//</span>
+    <span id="version">LINUXFLOW</span>
+    <span class="sep">//</span>
+    <span id="state">-</span>
+  </div>
+  <div class="clock" id="clock">--:--:--</div>
+</header>
+
+<main class="middle">
+  <section class="core">
+    <div class="state-word" id="state-word">IDLE</div>
+    <div class="meter"><div class="meter-fill" id="meter"></div></div>
+    <div class="meter-label"><span>MIC</span><span id="db">-- dBFS</span></div>
+    <p class="heard" id="heard"></p>
+    <p class="reply" id="reply"></p>
+  </section>
+
+  <aside class="log">
+    <div class="log-head">EVENT LOG // LIVE</div>
+    <ol id="log"></ol>
+  </aside>
+</main>
+
+<footer class="bottom">
+  <span id="context">CONTEXT --</span>
+  <span class="sep">//</span>
+  <span id="timing">LAST ASK --</span>
+  <span class="sep">//</span>
+  <span>H1 · MILESTONE 1 · RAW EVENTS</span>
+  <form class="logout" method="post" action="/logout"><button type="submit">LOG OUT</button></form>
+</footer>
+
+<script src="hud.js"></script>
+</body>
+</html>

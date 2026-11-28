@@ -1,0 +1,192 @@
+/* Rose HUD: black, white hairlines, one accent (Rose crimson), amber only for approvals. */
+:root {
+  --bg: #000;
+  --line: rgba(255, 255, 255, 0.35);
+  --line-strong: rgba(255, 255, 255, 0.6);
+  --text: #f2f2f2;
+  --dim: rgba(255, 255, 255, 0.5);
+  --rose: #ff2a4b;
+  --amber: #ffb020;
+  --mono: "JetBrains Mono", "IBM Plex Mono", "DejaVu Sans Mono", monospace;
+  --sans: "Inter", "Ubuntu", "DejaVu Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  overflow: hidden;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.sep { color: var(--dim); margin: 0 0.6em; }
+
+.top, .bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.top { border-bottom: 1px solid var(--line); }
+.bottom { border-top: 1px solid var(--line); justify-content: flex-start; }
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--dim);
+}
+.dot.on { background: var(--rose); box-shadow: 0 0 8px var(--rose); }
+
+.middle {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 28vw);
+  min-height: 0;
+}
+
+.core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+}
+
+.state-word {
+  font-size: clamp(36px, 7vw, 96px);
+  letter-spacing: 0.3em;
+  color: var(--text);
+}
+.state-word.recording { color: var(--rose); }
+.state-word.processing { color: var(--line-strong); }
+
+.meter {
+  width: min(420px, 70vw);
+  height: 6px;
+  border: 1px solid var(--line);
+}
+.meter-fill {
+  height: 100%;
+  width: 0;
+  background: var(--rose);
+  transition: width 60ms linear;
+}
+.meter-label {
+  width: min(420px, 70vw);
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--dim);
+}
+
+.heard, .reply {
+  max-width: min(760px, 90%);
+  margin: 0;
+  text-align: center;
+  font-family: var(--sans);
+  line-height: 1.45;
+}
+.heard { color: var(--dim); font-size: 16px; min-height: 1.45em; }
+.reply { font-size: 20px; min-height: 1.45em; }
+
+.log {
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.log-head {
+  padding: 10px 14px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--dim);
+  border-bottom: 1px solid var(--line);
+}
+.log ol {
+  list-style: none;
+  margin: 0;
+  padding: 8px 14px;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column-reverse;
+  flex: 1;
+}
+.log li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--dim); }
+.log li b { color: var(--text); font-weight: normal; }
+.log li.tool b { color: var(--rose); }
+
+@media (max-width: 700px) {
+  .middle { grid-template-columns: 1fr; grid-template-rows: 1fr 40%; }
+  .log { border-left: 0; border-top: 1px solid var(--line); }
+  .top, .bottom { padding: 12px 16px; flex-wrap: wrap; }
+}
+
+/* ---------------------------------------------------------------- login */
+body.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.login {
+  width: min(360px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--line);
+}
+.login-head, .login label, .login-note {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--dim);
+}
+.login-head { color: var(--text); margin-bottom: 8px; }
+.login input {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+  outline: none;
+}
+.login input:focus { border-color: var(--rose); }
+.login button {
+  background: transparent;
+  border: 1px solid var(--rose);
+  color: var(--rose);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  padding: 10px;
+  cursor: pointer;
+}
+.login button:hover { background: var(--rose); color: var(--bg); }
+.login-error { color: var(--rose); font-size: 12px; margin: 0; min-height: 1em; }
+.login-note { margin: 0; }
+.logout { margin-left: auto; }
+.logout button {
+  background: transparent; border: 1px solid var(--line); color: var(--dim);
+  font: inherit; font-size: 10px; letter-spacing: 0.14em; padding: 4px 10px; cursor: pointer;
+}
+.logout button:hover { border-color: var(--rose); color: var(--rose); }
